@@ -3,14 +3,14 @@
   width: 100%;
   min-width: 0;
   height: 100vh;
-  background: #f8f9fb;
+  background: var(--background-color);
   box-sizing: border-box;
 }
 /* LEFT PANEL */
 
 .customers-left{
   width:360px;
-  background:#ffffff;
+  background:#fff5f5;
   border-right:1px solid #ececec;
   padding:24px;
   overflow-y:auto;
@@ -29,7 +29,7 @@
 
 .search-box:focus{
   border-color:#b71c1c;
-  background:#fff;
+  background:#ebe6e6;
 }
 .lead-stats{
   display:grid;
