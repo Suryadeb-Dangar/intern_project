@@ -1,0 +1,1191 @@
+/* ============================================================
+   DASHBOARD CSS
+   Merged + Cleaned Version
+   ============================================================ */
+
+/* ============================================================
+   THEME VARIABLES
+   ============================================================ */
+
+:root {
+  --bg-surface: #f7e9e7;
+  --bg-surface-low: #fff0ee;
+  --bg-surface-container: #ffe9e6;
+  --bg-surface-high: #ffe2de;
+  --bg-surface-highest: #fcdbd7;
+  --bg-surface-variant: #fcdbd7;
+
+  --color-primary: #ba0012;
+  --color-primary-container: #df2828;
+  --color-secondary: #a73831;
+  --color-tertiary: #00618d;
+
+  --color-on-surface: #281715;
+  --color-on-surface-variant: #5c3f3c;
+
+  --color-outline: #916f6b;
+  --color-outline-variant: #e6bdb8;
+
+  --color-error: #ba1a1a;
+
+  --color-outline-box: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --color-outline-percent: #1f9d4c;
+
+  --sidebar-bg-start: #fff5f2;
+  --sidebar-bg-end: #ffe9e5;
+}
+
+/* ============================================================
+   DARK THEME
+   ============================================================ */
+
+.dark {
+  --bg-surface: #171516;
+  --bg-surface-low: #1e1a1b;
+  --bg-surface-container: #272223;
+  --bg-surface-high: #302a2b;
+  --bg-surface-highest: #393233;
+
+  --color-primary: #ff5b61;
+  --color-primary-container: #ff7a80;
+  --color-secondary: #f7a8a8;
+  --color-tertiary: #7ec8ff;
+
+  --color-on-surface: #f6f3f3;
+  --color-on-surface-variant: #b7aeae;
+
+  --color-outline: rgba(255, 255, 255, 0.08);
+  --color-outline-variant: rgba(255, 255, 255, 0.06);
+
+  --color-error: #ff6e6e;
+
+  --sidebar-bg-start: #201b1c;
+  --sidebar-bg-end: #1b1819;
+}
+
+/* ============================================================
+   APP LAYOUT
+   ============================================================ */
+
+.App {
+  width: 100vw;
+  max-width: 100vw;
+  min-height: 100vh;
+
+  display: flex;
+
+  background-color: var(--bg-surface);
+  color: var(--color-on-surface);
+
+  font-family: "Inter", sans-serif;
+
+  overflow-x: hidden;
+}
+
+.sidebar-wrapper {
+  flex-shrink: 0;
+}
+
+.MainContainer {
+  margin-left: 260px;
+  width: calc(100vw - 250px);
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
+}
+
+.Main {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+}
+
+.Right {
+  display: block;
+}
+
+.mobile-header {
+  display: none;
+}
+
+/* ============================================================
+   PERFORMANCE REPORT
+   ============================================================ */
+
+.performance-report {
+  padding: 30px;
+  background: #fff7f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.report-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.report-header p {
+  color: #666;
+}
+
+.report-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.report-buttons button {
+  padding: 10px 18px;
+  margin-left: 10px;
+
+  border-radius: 6px;
+  border: none;
+
+  cursor: pointer;
+}
+
+.report-buttons button:first-child {
+  background: var(--color-on-surface);
+  border: 1px solid #b71c1c;
+  color: #b71c1c;
+}
+
+.report-buttons button:last-child {
+  background: #b71c1c;
+  color: white;
+}
+
+/* ============================================================
+   METRICS
+   ============================================================ */
+
+.metrics-container {
+  display: flex;
+  gap: 20px;
+}
+
+.metric-card {
+  flex: 1;
+
+  background: #fff0ee;
+
+  padding: 20px;
+  border-radius: 10px;
+
+  box-shadow: var(--color-outline-box);
+
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.metric-card h4 {
+  color: #666;
+}
+
+.metric-card h2 {
+  font-size: 32px;
+  color: #b71c1c;
+
+  margin: 10px 0;
+}
+
+/* ============================================================
+   REPORT GRID
+   ============================================================ */
+
+.report-grid {
+  display: flex;
+  gap: 20px;
+
+  margin-top: 30px;
+}
+
+.report-grid > * {
+  min-width: 0;
+}
+
+.peer-card {
+  flex: 2;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: var(--color-outline-box);
+  min-width: 0;
+}
+
+.impact-card {
+  flex: 1;
+
+  background: white;
+
+  padding: 25px;
+  border-radius: 10px;
+
+  box-shadow: var(--color-outline-box);
+
+  min-width: 0;
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.section-header p {
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   TOGGLE BUTTONS
+   ============================================================ */
+
+.toggle-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-buttons button {
+  padding: 8px 16px;
+
+  border: none;
+  background: #eee;
+
+  margin-left: 8px;
+
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.toggle-buttons .active {
+  background: #b71c1c;
+  color: white;
+}
+
+/* ============================================================
+   CHART
+   ============================================================ */
+
+.chart-placeholder {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 25px;
+
+  gap: 30px;
+}
+
+.circle-chart {
+  width: 300px;
+  height: 300px;
+
+  border: 2px dashed #ccc;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  font-weight: bold;
+  color: #999;
+
+  flex-shrink: 0;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-left: 30px;
+
+  min-width: 150px;
+}
+
+.chart-legend p {
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-weight: 600;
+}
+
+/* ============================================================
+   IMPACT / PROGRESS
+   ============================================================ */
+
+.progress-item {
+  margin: 20px 0;
+}
+
+.progress-item span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-weight: 600;
+}
+
+.progress-item progress {
+  width: 100%;
+  height: 10px;
+
+  accent-color: #b71c1c;
+}
+
+/* ============================================================
+   MILESTONE
+   ============================================================ */
+
+.milestone-box {
+  margin-top: 30px;
+
+  background: #fde9e9;
+
+  padding: 18px;
+
+  border-radius: 8px;
+}
+
+.milestone-box h4 {
+  color: #b71c1c;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   FEEDBACK
+   ============================================================ */
+
+.feedback-section {
+  margin-top: 40px;
+}
+
+.feedback-section h2 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.feedback-section p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.feedback-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.feedback-card {
+  background: #ffe8e5 !important;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  box-shadow: var(--color-outline-box);
+
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.feedback-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.feedback-top h3 {
+  margin: 0;
+}
+
+/* ============================================================
+   FEEDBACK BADGES
+   ============================================================ */
+
+/* ============================================================
+   FEEDBACK BADGES
+   ============================================================ */
+
+.positive,
+.very-positive,
+.excellent {
+  padding: 5px 10px;
+
+  font-size: 12px;
+
+  border-radius: 20px;
+
+  font-weight: bold;
+}
+
+.positive {
+  background: #d8f7dd;
+  color: var(--color-outline-percent);
+}
+
+.very-positive {
+  background: #d9f8ff;
+  color: #0077a3;
+}
+
+.excellent {
+  background: #ffe2e2;
+  color: #b71c1c;
+}
+
+/* ============================================================
+   QUOTE
+   ============================================================ */
+
+.quote-box {
+  background: #fff4f4;
+
+  padding: 15px;
+
+  margin-top: 15px;
+
+  border-radius: 8px;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   REPORT FOOTER
+   ============================================================ */
+
+.report-footer {
+  margin-top: 40px;
+
+  padding: 20px 0;
+
+  border-top: 1px solid #ddd;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 13px;
+
+  color: #777;
+}
+
+/* ============================================================
+   LEGEND ICONS
+   ============================================================ */
+
+.legend-red {
+  color: #c62828;
+  font-size: 10px;
+  margin-right: 8px;
+}
+
+.legend-blue {
+  color: #3f51b5;
+  font-size: 10px;
+  margin-right: 8px;
+}
+
+.legend-orange {
+  color: #ff7043;
+  font-size: 10px;
+  margin-right: 8px;
+}
+
+/* ============================================================
+   PERFORMANCE REPORT - DARK MODE
+   ============================================================ */
+
+.performance-report.dark {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+.performance-report.dark .metric-card,
+.performance-report.dark .peer-card,
+.performance-report.dark .impact-card,
+.performance-report.dark .report-footer {
+  background-color: #2b2b2b;
+  color: #fff;
+
+  border: 1px solid #444;
+}
+
+.performance-report.dark .feedback-card {
+  background: #351f22 !important;
+
+  color: white;
+
+  border: 1px solid #63383d;
+}
+
+.performance-report.dark .quote-box {
+  background: #241719;
+
+  color: #ffffff;
+
+  border: 1px solid #4d2b2f;
+}
+
+.performance-report.dark h1,
+.performance-report.dark h2,
+.performance-report.dark h3,
+.performance-report.dark h4,
+.performance-report.dark p,
+.performance-report.dark span {
+  color: inherit;
+}
+
+.performance-report.dark .milestone-box {
+  background: #4a2b2b;
+}
+
+.performance-report.dark .toggle-buttons button {
+  background: #444;
+  color: white;
+}
+
+.performance-report.dark .toggle-buttons .active {
+  background: #b71c1c;
+  color: white;
+}
+
+.performance-report.dark .positive {
+  background: #d8f7dd;
+  color: #0b7b30 !important;
+}
+
+.performance-report.dark .very-positive {
+  background: #d9f8ff;
+  color: #0077a3 !important;
+}
+
+.performance-report.dark .excellent {
+  background: #ffe2e2;
+  color: #b71c1c !important;
+}
+
+/* ============================================================
+   TABLET / SMALL LAPTOP
+   ============================================================ */
+
+@media screen and (max-width: 1200px) {
+  .App {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* Sidebar becomes mobile drawer */
+  .sidebar-wrapper {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 260px;
+
+    z-index: 1000;
+
+    transform: translateX(-100%);
+
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+  }
+
+  /* Main content */
+  .MainContainer {
+    width: 100% !important;
+
+    margin-left: 0 !important;
+
+    max-width: none !important;
+  }
+
+  .Main {
+    width: 100% !important;
+
+    max-width: none !important;
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .Right {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  .App {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 100vh;
+  }
+
+  .sidebar-wrapper {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 260px;
+
+    z-index: 1000;
+
+    transform: translateX(-100%);
+
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+  }
+
+  /* Sidebar backdrop */
+  .sidebar-backdrop {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: rgba(0, 0, 0, 0.4);
+
+    backdrop-filter: blur(4px);
+
+    z-index: 999;
+
+    animation: fadeIn 200ms ease;
+  }
+
+  .MainContainer {
+    width: 100%;
+
+    min-height: 100vh;
+
+    max-width: 100%;
+
+    overflow-x: hidden;
+  }
+
+  /* Mobile top bar */
+  .mobile-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    height: 60px;
+
+    padding: 0 1rem;
+
+    background-color: var(--bg-surface-low);
+
+    border-bottom: 1px solid var(--color-outline-variant);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 900;
+  }
+
+  .menu-toggle-btn {
+    background: none;
+
+    border: none;
+
+    color: var(--color-on-surface);
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    border-radius: 8px;
+
+    transition: background-color 0.2s;
+  }
+
+  .menu-toggle-btn:hover {
+    background-color: var(--bg-surface-high);
+  }
+
+  .mobile-logo {
+    font-weight: 700;
+
+    font-size: 1.15rem;
+
+    color: var(--color-primary);
+
+    letter-spacing: 0.5px;
+  }
+}
+
+/* ============================================================
+   PERFORMANCE REPORT - TABLET
+   ============================================================ */
+
+@media screen and (max-width: 1024px) {
+  .performance-report {
+    padding: 24px 20px;
+  }
+
+  .report-header h1 {
+    font-size: 28px;
+  }
+
+  .report-header p {
+    font-size: 14px;
+  }
+
+  .metrics-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+  }
+
+  .metric-card {
+    min-width: 0;
+
+    padding: 16px;
+  }
+
+  .metric-card h2 {
+    font-size: 26px;
+  }
+
+  .report-grid {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr);
+
+    gap: 16px;
+  }
+
+  .peer-card,
+  .impact-card {
+    min-width: 0;
+
+    padding: 20px;
+  }
+
+  .chart-placeholder {
+    gap: 15px;
+  }
+
+  .circle-chart {
+    width: 220px;
+    height: 220px;
+
+    flex-shrink: 0;
+  }
+
+  .chart-legend {
+    min-width: 130px;
+  }
+
+  .chart-legend p {
+    font-size: 14px;
+  }
+
+  .feedback-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .feedback-card {
+    padding: 16px;
+
+    min-width: 0;
+  }
+
+  .feedback-top {
+    gap: 8px;
+  }
+
+  .feedback-top h3 {
+    font-size: 16px;
+  }
+
+  .quote-box {
+    font-size: 13px;
+
+    padding: 12px;
+  }
+}
+
+/* ============================================================
+   PERFORMANCE REPORT - MOBILE
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  .performance-report {
+    padding: 15px 12px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+  }
+
+  .report-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .report-header h1 {
+    font-size: 22px;
+  }
+
+  .report-header p {
+    font-size: 13px;
+  }
+
+  .report-buttons {
+    width: 100%;
+
+    display: flex;
+
+    gap: 8px;
+  }
+
+  .report-buttons button {
+    flex: 1;
+
+    margin-left: 0 !important;
+  }
+
+  /* Metrics */
+  .metrics-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 6px;
+
+    width: 100%;
+  }
+
+  .metric-card {
+    min-width: 0;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 10px 4px;
+
+    text-align: center;
+  }
+
+  .metric-card h4 {
+    font-size: 10px;
+
+    line-height: 1.2;
+  }
+
+  .metric-card h2 {
+    font-size: 18px;
+
+    line-height: 1.2;
+
+    word-break: break-word;
+  }
+
+  /* Peer + Impact */
+  .report-grid {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 15px;
+  }
+
+  .peer-card,
+  .impact-card {
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: 15px;
+  }
+
+  /* Section */
+  .section-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .section-header h2 {
+    font-size: 21px;
+  }
+
+  .section-header p {
+    font-size: 13px;
+
+    line-height: 1.4;
+  }
+
+  /* Toggle */
+  .toggle-buttons {
+    width: 100%;
+
+    display: flex;
+  }
+
+  .toggle-buttons button {
+    flex: 1;
+
+    margin-left: 0;
+  }
+
+  /* Chart */
+  .chart-placeholder {
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 15px;
+  }
+
+  .circle-chart {
+    width: 180px;
+
+    height: 180px;
+  }
+
+  .chart-legend {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .chart-legend p {
+    font-size: 13px;
+
+    margin: 8px 0;
+  }
+
+  /* Progress */
+  .progress-item {
+    width: 100%;
+  }
+
+  .progress-item span {
+    font-size: 13px;
+  }
+
+  .progress-item progress {
+    width: 100%;
+  }
+
+  /* Feedback */
+  .feedback-section h2 {
+    font-size: 26px;
+  }
+
+  .feedback-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .feedback-card {
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+  }
+
+  .feedback-top {
+    gap: 8px;
+  }
+
+  .feedback-top h3 {
+    font-size: 15px;
+  }
+
+  .quote-box {
+    font-size: 13px;
+
+    word-wrap: break-word;
+  }
+
+  /* Footer */
+  .report-footer {
+    flex-direction: column;
+
+    gap: 10px;
+
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   SALES PERSON DASHBOARD
+   ============================================================ */
+
+.salesDashboardContent {
+  padding: 1.25rem 1.5rem 2rem;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  box-sizing: border-box;
+}
+
+.dashboardBottomSection {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(280px, 1fr);
+
+  gap: 1.25rem;
+
+  margin-top: 1.25rem;
+
+  align-items: stretch;
+}
+
+.dashboardBottomSection > * {
+  min-width: 0;
+
+  width: 100%;
+}
+
+/* Sales dashboard tablet */
+@media screen and (max-width: 992px) {
+  .dashboardBottomSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sales dashboard mobile */
+@media screen and (max-width: 991px) {
+  .salesDashboardContent {
+    padding: 1rem;
+  }
+
+  .dashboardBottomSection {
+    grid-template-columns: 1fr;
+
+    gap: 1rem;
+
+    margin-top: 1rem;
+  }
+}
+
+/* ============================================================
+   FINAL DARK MODE FEEDBACK OVERRIDES
+   ============================================================ */
+
+.performance-report.dark .feedback-section .feedback-card {
+  background-color: #351f22 !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #63383d !important;
+}
+
+.performance-report.dark .feedback-section .quote-box {
+  background-color: #241719 !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #4d2b2f !important;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

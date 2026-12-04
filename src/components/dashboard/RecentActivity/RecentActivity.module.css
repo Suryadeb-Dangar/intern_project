@@ -1,0 +1,102 @@
+.recentActivity {
+  flex: 0 0 280px;
+  padding: 18px 16px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 20px;
+  background: var(--bg-surface-container);
+  color: var(--color-on-surface);
+}
+
+.activityHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.activityHeader h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.activitySubtitle {
+  font-size: 11px;
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+.activityHeader button {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.activityItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  gap: 8px;
+}
+
+.activityItem:last-child {
+  border-bottom: none;
+}
+
+.leftSide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Colored icon badge */
+.iconWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.leftSide h4 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leftSide p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-on-surface-variant);
+}
+
+.activityRight {
+  flex-shrink: 0;
+}
+
+.activityValue {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .recentActivity {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

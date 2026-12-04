@@ -1,0 +1,965 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #eef2f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ---------------- LEFT SIDE STYLING ---------------- */ 
+.auth-page h2,
+.auth-page form,
+.auth-page .link-btn {
+  width: 50%;
+  padding-left: 50px;
+  padding-right: 50px;
+  margin-top: 50px;
+}
+
+.auth-page h2 {
+  margin-top: 50px;
+  margin-bottom: 15px;
+  color: #111111;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  margin-bottom: 16px;
+  
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: #666666;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #333333;
+  background-color: #ffffff;
+}
+
+.input-group input:focus {
+  border-color: #e53935;
+  outline: none;
+}
+
+/* Red Action Button */ 
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #e53935;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #ba1e1e;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-top: 18px;
+  display: block;
+  text-align: left;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- RIGHT SIDE PSEUDO-ELEMENTS ---------------- */ 
+
+/* Inner Floating Stat Card on Black Side */ 
+.auth-page::before {
+  /* content: "📄 \A\A 12,61,657 \A\A NUMBER OF INVOICES";  */
+  white-space: pre-wrap;
+  position: absolute;
+  right: 65px;
+  top: 50%;
+  transform: translateY(-60%);
+  width: 320px;
+  padding: 25px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 22px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+/* 
+Bottom Carousel Indicators 
+.auth-page::after {
+  content: "";
+  position: absolute;
+  right: 175px;
+  bottom: 35px;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%, #ffffff 35%,
+    rgba(255, 255, 255, 0.2) 35%, rgba(255, 255, 255, 0.2) 65%,
+    rgba(255, 255, 255, 0.2) 65%, rgba(255, 255, 255, 0.2) 100%
+  );
+  border-radius: 2px;
+}   */
+
+/* Outer Card Container Layout */ 
+.auth-page {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 850px !important;
+  max-width: 95vw !important;
+  min-height: 540px !important;
+  margin: 0 auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  background-color: #ffffff !important;
+  position: relative !important;
+}
+
+/* Left Panel - Contains all inputs & buttons aligned to the left */ 
+.auth-left-panel {
+  position: relative !important;
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  background-color: #ffffff !important;
+  padding: 36px 40px 60px 40px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.3s ease !important;
+}
+
+/* Right Panel - Blank Black Side */ 
+.auth-right-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  background-color: #0d0d0d !important; 
+  /* background-image: './assets/auth-right.jpg'; */
+  /* background-size: cover; */
+  /* background-position: center; */
+}
+
+/* Form Container & Elements Stretch Across Left Panel */ 
+.login-form-container,
+.login-form,
+.auth-buttons-stack {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+}
+
+.welcome-heading {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin: 2px !important;
+  text-align: left !important;
+}
+
+/* Input Fields Styling */ 
+.input-group {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  margin-bottom: 8px !important;
+}
+
+.input-group label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #4b5563 !important;
+  margin-bottom: 3px !important;
+  text-align: left !important;
+}
+
+.input-group input {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 14px !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+}
+
+/* Stack Gap & Margins */ 
+.auth-buttons-stack {
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+/* Uniform Size for Sign In & Sign Up Buttons */ 
+.btn-primary,
+.btn-signin,
+.btn-signup,
+.btn-social {
+  width:22rem !important;
+  height: 42px !important;
+  border-radius: 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Sign In & Sign Up: Identical Background, Text Color & Shadow */ 
+.btn-primary,
+.btn-signin,
+.btn-signup {
+  background-color: #e53e3e !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.25) !important;
+}
+
+.btn-signin:hover,
+.btn-signup:hover {
+  background-color: #dc2626 !important;
+}
+
+/* Google & Social Buttons */ 
+.btn-social {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+  gap: 10px !important;
+}
+
+.btn-social:hover {
+  background-color: #f9fafb !important;
+  border-color: #9ca3af !important;
+}
+
+/* Forgot Password Link - Left Aligned */ 
+.link-btn-forgot {
+  background: none !important;
+  border: none !important;
+  color: #ef4444 !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  margin-top: 4px !important;
+  text-align: left !important;
+  padding: 4px 0 !important;
+}
+
+.link-btn-forgot:hover {
+  text-decoration: underline !important;
+}
+
+/* ADDITIONS FOR FORGOT PASSWORD PAGE LAYOUT */
+
+.auth-left-panel .auth-page {
+  all: unset !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.auth-left-panel h2 {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 0 20px 0 !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  text-align: left !important;
+}
+
+.auth-left-panel form {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+
+/* ============================================================
+   DARK THEME OVERRIDES (UNCOMMENTED & ACTIVE)
+   ============================================================ */
+
+/* Change Body Background to Dark Grey when Dark Mode is Active */
+body:has(.dark-theme) {
+  background-color: #2a2a2f !important; /* Smooth dark grey body background */
+  transition: background-color 0.3s ease !important;
+}
+
+.auth-page.dark-theme,
+.auth-page.dark-theme .auth-left-panel {
+  background-color: #121212 !important;
+}
+
+
+.auth-page.dark-theme .welcome-heading {
+  color: #ffffff !important;
+}
+
+.auth-page.dark-theme .input-group label {
+  color: #d1d5db !important;
+}
+
+.auth-page.dark-theme .input-group input {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+  border-color: #374151 !important;
+}
+
+.auth-page.dark-theme .input-group input::placeholder {
+  color: #9ca3af !important;
+}
+
+.auth-page.dark-theme .btn-signin,
+.auth-page.dark-theme .btn-signup,
+.auth-page.dark-theme .btn-primary {
+  background-color: #e53e3e !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.auth-page.dark-theme .btn-social {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* ============================================================
+   THEME TOGGLE BUTTON POSITIONING (BOTTOM RIGHT OF LEFT PANEL)
+   ============================================================ */
+
+.theme-toggle-switch {
+  position: absolute !important;
+  bottom: auto !important;
+  right: 16px !important;
+  top: 16px !important;
+  left: auto !important;
+  width: 52px !important;
+  height: 26px !important;
+  background-color: #e5e7eb !important;
+  border-radius: 30px !important;
+  border: 1px solid #d1d5db !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease !important;
+  z-index: 20 !important;
+}
+
+.theme-toggle-switch.dark {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+}
+
+.theme-toggle-thumb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform: translateX(0px) !important;
+}
+
+.theme-toggle-switch.dark .theme-toggle-thumb {
+  transform: translateX(26px) !important;
+  background-color: #1f2937 !important;
+}
+
+
+/* Fix "Reset Password" Heading Visibility in Dark Mode */
+.auth-page.dark-theme .auth-left-panel h2,
+.auth-page.dark-theme .auth-left-panel .welcome-heading {
+  color: #ffffff !important;
+}
+
+/* Fix "Back to Login" Link Formatting & Alignment */
+.auth-left-panel .link-btn,
+.auth-left-panel .link-btn-forgot {
+  width: auto !important;
+  white-space: nowrap !important;
+  display: inline-block !important;
+  text-align: left !important;
+  margin-top: 16px !important;
+  padding: 0 !important;
+}
+
+/* ============================================================
+   DARK MODE BUTTON HOVER STATES
+   ============================================================ */
+
+/* Primary Action Buttons Hover in Dark Mode (Sign In, Sign Up, Send Reset Link) */
+.auth-page.dark-theme .btn-signin:hover,
+.auth-page.dark-theme .btn-signup:hover,
+.auth-page.dark-theme .btn-primary:hover {
+  background-color: #f87171 !important; /* Lighter red for crisp dark mode contrast */
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.45) !important; /* Enhanced glowing effect */
+  transform: translateY(-1px) !important;
+}
+
+/* Active Click Effect in Dark Mode */
+.auth-page.dark-theme .btn-signin:active,
+.auth-page.dark-theme .btn-signup:active,
+.auth-page.dark-theme .btn-primary:active {
+  transform: translateY(0px) !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+}
+
+
+/* ============================================================
+   LIGHT MODE BUTTON HOVER STATE (FORGOT PASSWORD / RESET LINK)
+   ============================================================ */
+
+/* Hover state for Send Reset Link (btn-primary) in Light Mode */
+.auth-page:not(.dark-theme) .btn-primary:hover {
+  background-color: #dc2626 !important; /* Slightly deeper red for white background contrast */
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35) !important; /* Enhanced shadow depth */
+  transform: translateY(-1px) !important;
+}
+
+/* Click/Active state in Light Mode */
+.auth-page:not(.dark-theme) .btn-primary:active {
+  background-color: #b91c1c !important;
+  transform: translateY(0px) !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25) !important;
+}
+
+
+.logo-img{
+  width: 100%;
+  display: flex;
+  
+}
+
+
+
+/* ============================================================
+   RESPONSIVE & SMOOTH-SCALING SPLIT VIEW
+   ============================================================ */
+
+/* 1. Main outer card: fluid width with a sensible min-width */
+.auth-page {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 90% !important;
+  max-width: 850px !important;
+  min-width: 320px !important;
+  min-height: 520px !important;
+  margin: 0 auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+/* 2. Left Panel: Adjusts padding dynamically so elements don't get squished */
+.auth-left-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  padding: 24px 20px !important; /* Reduced padding gives text room to breathe */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* Title text scaling */
+.auth-left-panel h2, 
+.auth-left-panel .welcome-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem) !important; /* Dynamically shrinks title in small windows */
+  white-space: nowrap !important;
+}
+
+/* 3. Right Panel: Fixes the black gap at the bottom */
+.auth-right-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #e2e4e7 !important; /* Matches background of image to eliminate black bar */
+  overflow: hidden !important;
+}
+
+.auth-right-panel img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* Cover ensures full coverage without leaving gaps */
+  object-position: center !important;
+}
+
+/* 4. Form inputs & buttons sizing */
+.auth-left-panel .input-group input {
+  width: 100% !important;
+  height: 38px !important;
+  font-size: 13px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+}
+
+.btn-primary,
+.btn-signin,
+.btn-signup,
+.btn-social {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important; /* Prevents button text from wrapping */
+}
+
+
+/* ============================================================
+   EDGE-TO-EDGE SPLIT VIEW FIX
+   ============================================================ */
+
+/* 1. Main outer card: Full width stretch in narrow split screen */
+.auth-page {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 100% !important; /* Spans edge-to-edge */
+  max-width: 850px !important; /* Cap width on wide desktop screens */
+  min-height: 520px !important;
+  margin: 0 auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+/* 2. Left Panel: Tightened padding to prevent element overflow */
+.auth-left-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  padding: 24px 18px !important; /* Tightened side padding gives controls more room */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* Dynamic text scaling */
+.auth-left-panel h2, 
+.auth-left-panel .welcome-heading {
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem) !important;
+  white-space: nowrap !important;
+}
+
+/* 3. Right Panel: Edge-to-edge image filling */
+.auth-right-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  min-height: 100% !important;
+  background-color: #e2e4e7 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.auth-right-panel img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* 4. Inputs & Buttons fill 100% inside left panel */
+.auth-left-panel form,
+.auth-left-panel .input-group,
+.auth-left-panel .auth-buttons-stack {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.auth-left-panel .input-group input {
+  width: 100% !important;
+  height: 38px !important;
+  font-size: 13px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+}
+
+.btn-primary,
+.btn-signin,
+.btn-signup,
+.btn-social {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+/* ============================================================
+   LEFT PANEL INNER SPACING ADJUSTMENT
+   ============================================================ */
+
+.auth-left-panel {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  /* top | right | bottom | left */
+  padding: 32px 30px 32px 48px !important; /* Increased left padding (48px) for extra space */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure form controls scale properly within the updated padding */
+.auth-left-panel form,
+.auth-left-panel .input-group,
+.auth-left-panel .auth-buttons-stack {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE: STACK IMAGE ON TOP, FORM BELOW
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  /* 1. Stack card vertically on mobile screen widths */
+  .auth-page {
+    flex-direction: column !important;
+    width: 92% !important;
+    max-width: 480px !important;
+    height: auto !important;
+    min-height:auto !important;
+    margin: 20px auto !important;
+  }
+
+  /* 2. Position the Image Panel on TOP */
+  .auth-right-panel {
+    order: 1 !important; /* Forces image section to render first */
+    width: 100% !important;
+    flex: none !important;
+    height: 180px !important; /* Adjust header graphic height */
+    min-height: 190px !important;
+  }
+
+  .auth-right-panel img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit:cover !important;
+    object-position:center !important;
+  }
+
+  /* 3. Position the Form Panel BELOW the image */
+  .auth-left-panel {
+    order: 2 !important; /* Forces form section to render second */
+    width: 100% !important;
+    flex: none !important;
+    padding: 24px 20px !important; /* Balanced inner padding for mobile screens */
+  }
+
+  /* Adjust typography & form spacing for mobile viewports */
+  .auth-left-panel h2,
+  .auth-left-panel .welcome-heading {
+    font-size: 1.3rem !important;
+    margin-bottom: 20px !important;
+    margin-top: 18px !important;
+  }
+
+  .auth-left-panel .input-group {
+    margin-bottom: 12px !important;
+  }
+
+  .auth-left-panel .input-group input {
+    height: 42px !important; /* Slightly larger tap area for mobile touch inputs */
+  }
+
+  .btn-primary,
+  .btn-signin,
+  .btn-signup,
+  .btn-social {
+    height: 44px !important; /* Comfortable mobile touch button target */
+  }
+}
+
+/* ============================================================
+   REMOVE TOP AND BOTTOM INNER GAPS ON MOBILE
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  /* 1. Eliminate outer container gaps and clip edges cleanly */
+  .auth-page {
+    padding: 0 !important;
+    overflow:hidden !important; /* Removes the top gap above the image */
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  /* 2. Stretch top panel and image flush against top & side edges */
+  .auth-right-panel {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important; /* Strips nested rounded corners causing top white space */
+    height: 220px !important;    /* Slightly taller so image displays clearly */
+    min-height: 220px !important;
+  }
+
+  .auth-right-panel img {
+    border-radius: 0 !important;
+    display:block !important;
+  }
+
+  /* 3. Pull bottom panel flush to eliminate bottom white shelf */
+  .auth-left-panel {
+    margin: 0 !important;
+    padding-bottom: 24px !important; /* Fits form snugly above card bottom edge */
+  }
+}
+
+/* ============================================================
+   FORCE TOP IMAGE STRETCH TO CARD EDGE
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  /* 1. Reset top margins on all direct child elements inside auth-page */
+  .auth-page h2,
+  .auth-page form,
+  .auth-page .auth-right-panel,
+  .auth-page .auth-left-panel {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* 2. Stretch top panel and image completely flush to top edge */
+  .auth-page .auth-right-panel {
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 220px !important;
+    min-height: 220px !important;
+    width: 100% !important;
+  }
+
+  .auth-page .auth-right-panel img {
+    border-radius: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+}
+
+/* ============================================================
+   RESET PASSWORD PAGE ELEMENT SPACING ADJUSTMENT
+   ============================================================ */
+
+/* 1. Add top margin to "Reset Password" heading */
+.auth-left-panel h2,
+.auth-left-panel .welcome-heading {
+  margin-top: 16px !important;
+  margin-bottom: 22px !important;
+}
+
+/* 2. Space between Email Input Field and Send Reset Link Button */
+.auth-left-panel .input-group {
+  margin-bottom: 10px !important;
+}
+
+/* 3. Space above Send Reset Link button */
+.auth-left-panel .btn-primary {
+  margin-top: 8px !important;
+}
+
+/* 4. Space between Send Reset Link Button and Back to Login Link */
+.auth-left-panel .link-btn,
+.auth-left-panel .link-btn-forgot {
+  margin-top: 22px !important;
+}
+
+/* ============================================================
+   ROLE SELECTION COMPONENT STYLING
+   ============================================================ */
+
+.role-selection-container {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+}
+
+.role-selection-subtitle {
+  font-size: 14px !important;
+  color: #6b7280 !important;
+  margin-bottom: 24px !important;
+  text-align: left !important;
+}
+
+.auth-page.dark-theme .role-selection-subtitle {
+  color: #9ca3af !important;
+}
+
+.role-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.role-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 16px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.auth-page.dark-theme .role-card {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+}
+
+.role-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: var(--role-color) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05), 0 0 12px var(--role-bg) !important;
+}
+
+.auth-page.dark-theme .role-card:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--role-bg) !important;
+}
+
+.role-icon-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 10px !important;
+  background-color: var(--role-bg) !important;
+  color: var(--role-color) !important;
+  margin-bottom: 12px !important;
+  transition: transform 0.3s ease !important;
+}
+
+.role-card:hover .role-icon-wrapper {
+  transform: scale(1.1) rotate(5deg) !important;
+}
+
+.role-text h3 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 6px !important;
+  margin-top: 0 !important;
+}
+
+.auth-page.dark-theme .role-text h3 {
+  color: #ffffff !important;
+}
+
+.role-text p {
+  font-size: 12px !important;
+  color: #6b7280 !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+.auth-page.dark-theme .role-text p {
+  color: #9ca3af !important;
+}
+
+/* Adjust grid for mobile layout */
+@media screen and (max-width: 480px) {
+  .role-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+.login-role-tag {
+  font-size: 14px !important;
+  color: #e53e3e !important;
+  font-weight: 500 !important;
+  margin-bottom: 18px !important;
+  margin-top: 4px !important;
+  text-align: left !important;
+}
+
+.auth-page.dark-theme .login-role-tag {
+  color: #f87171 !important;
+}

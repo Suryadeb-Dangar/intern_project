@@ -1,0 +1,150 @@
+.performancePage{
+    --red:#8b0d14;
+    --dark:#281715;
+    --text:#281715;
+    --muted:#777;
+    --card:#fffaf8;
+    --bg:#f7e9e7;
+  
+    min-height:100vh;
+    padding:28px 35px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    box-sizing:border-box;
+  }
+  
+  /* Top Bar */
+  
+  .topBar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:28px;
+    padding-bottom:16px;
+    border-bottom:1px solid #e8d4cf;
+  }
+  
+  .searchBox{
+    width:420px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 15px;
+    background:#fff8f7;
+    border:1px solid #ead6d2;
+    border-radius:10px;
+  }
+  
+  .searchBox input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:13px;
+  }
+  
+  .searchBox svg{
+    color:var(--red);
+  }
+  
+  .topIcons{
+    display:flex;
+    align-items:center;
+    gap:22px;
+  }
+  
+  .topIcons svg{
+    color:var(--red);
+    cursor:pointer;
+  }
+  
+  .topIcons span{
+    font-size:12px;
+    color:#666;
+    cursor:pointer;
+  }
+  
+  /* Header */
+  
+  .performanceHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:28px;
+  }
+  
+  .performanceHeader h1{
+    margin:0;
+    font-size:40px;
+    color:var(--dark);
+  }
+  
+  .performanceHeader p{
+    margin-top:8px;
+    color:#777;
+    font-size:15px;
+  }
+  
+  .headerButtons{
+    display:flex;
+    gap:12px;
+  }
+  
+  .exportBtn,
+  .filterBtn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  
+  .exportBtn{
+    background:#fffaf8;
+    color:var(--red);
+  }
+  
+  .filterBtn{
+    background:var(--red);
+    color:#fff;
+  }
+  
+  /* Stats */
+  
+  .statsGrid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:18px;
+    margin-bottom:25px;
+  }
+  
+  .statCard{
+    background:var(--card);
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 8px 22px rgba(0,0,0,.05);
+  }
+  
+  .statCard svg{
+    color:var(--red);
+    margin-bottom:18px;
+  }
+  
+  .statCard h4{
+    margin:0;
+    color:#666;
+    font-size:12px;
+    text-transform:uppercase;
+  }
+  
+  .statCard h2{
+    margin-top:12px;
+    font-size:34px;
+    color:var(--dark);
+  }

@@ -1,0 +1,750 @@
+.profilePage {
+  --red: #8b0d14;
+  --dark: #7f1016;
+  --text: #281715;
+  --muted: #777;
+  --card: #fffaf8;
+  --bg: #f7e9e7;
+
+  min-height: 100vh;
+  padding: 28px 35px;
+  box-sizing: border-box;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+
+  transition: background 0.2s, color 0.2s;
+}
+
+
+/* ================= DARK MODE ================= */
+
+.dark .profilePage {
+  --red: var(--color-primary);
+  --dark: var(--color-on-surface);
+  --text: var(--color-on-surface);
+  --muted: var(--color-on-surface-variant);
+  --card: var(--bg-surface-container);
+  --bg: var(--bg-surface);
+}
+
+
+/* ================= COMMON FLEX ================= */
+
+.topBar,
+.profileHeader,
+.profileInfo,
+.profileActions,
+.profileMeta,
+.securityStatus,
+.topIcons {
+  display: flex;
+  align-items: center;
+}
+
+
+/* ================= TOP BAR ================= */
+
+.topBar {
+  height: 58px;
+  justify-content: space-between;
+
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+
+  border-bottom: 1px solid #e2c9c5;
+}
+
+.searchBox {
+  width: 380px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 13px;
+
+  background: #fff3f1;
+  border: 1px solid #ead5d1;
+  border-radius: 6px;
+
+  box-sizing: border-box;
+}
+
+.searchBox input {
+  width: 100%;
+
+  border: 0;
+  outline: 0;
+  background: none;
+
+  color: var(--text);
+  font-size: 12px;
+}
+
+.searchBox svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.searchBox input::placeholder {
+  color: #9b8b89;
+}
+
+.topIcons {
+  gap: 25px;
+}
+
+.topIcons svg {
+  width: 20px;
+  cursor: pointer;
+}
+
+.topText {
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.topText:hover {
+  color: var(--red);
+}
+
+.iconDivider {
+  width: 1px;
+  height: 20px;
+  background: #dfc8c4;
+}
+
+
+/* ================= PROFILE HEADER ================= */
+
+.profileHeader {
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.profileInfo {
+  gap: 16px;
+}
+
+.profileImage {
+  width: 64px;
+  height: 64px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--red);
+  color: white;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.profileInfo h1 {
+  margin: 0 0 7px;
+
+  color: var(--dark);
+  font-size: 28px;
+}
+
+.profileMeta {
+  gap: 10px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+
+/* ================= BADGES ================= */
+
+.premiumBadge,
+.securityBadge {
+  padding: 4px 9px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.premiumBadge {
+  background: #f1d8d5;
+  color: var(--red);
+}
+
+.securityBadge {
+  background: #e8f6ed;
+  color: #31945b;
+}
+
+
+/* ================= PROFILE ACTIONS ================= */
+
+.profileActions {
+  gap: 10px;
+}
+
+.profileActions button,
+.discardBtn,
+.saveBtn {
+  padding: 9px 15px;
+
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.profileActions button,
+.discardBtn {
+  border: 1px solid #d9b9b5;
+  background: #fff8f6;
+  color: #281715;
+}
+
+
+.profileActions button:last-child,
+.saveBtn {
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: white;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.profileContent {
+  display: grid;
+
+  grid-template-columns: 320px 1fr 280px;
+
+  gap: 22px;
+}
+
+
+/* ================= PROFILE MAIN ================= */
+
+.profileMain {
+  grid-column: 1 / 3;
+
+  display: grid;
+
+  grid-template-columns: 320px 1fr;
+
+  gap: 18px;
+
+  min-width: 0;
+}
+
+
+/* ================= PROFILE CARDS ================= */
+
+.profileCard,
+.statCard {
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: var(--card);
+
+  box-shadow: 0 7px 20px rgba(80, 30, 30, 0.06);
+
+  box-sizing: border-box;
+}
+
+.profileCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 0 20px;
+
+  color: var(--dark);
+
+  font-size: 13px;
+  line-height: 1;
+}
+
+.profileCard h3 svg,
+.paymentTitle svg {
+  flex-shrink: 0;
+
+  color: var(--dark);
+
+  stroke-width: 2.4;
+}
+
+.profileCard h3 svg {
+  width: 17px;
+  height: 17px;
+}
+
+
+/* ================= IDENTITY ================= */
+
+.identityDetails {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 22px 25px;
+}
+
+.identityDetails p,
+.subscriptionTop p {
+  margin: 0 0 6px;
+
+  color: #888;
+
+  font-size: 12px;
+}
+
+.identityDetails strong,
+.subscriptionTop strong {
+  font-size: 13px;
+}
+
+
+/* ================= SUBSCRIPTION ================= */
+
+.subscriptionTop {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 22px 25px;
+}
+
+.paymentMethod {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 13px;
+  margin-top: 8px;
+
+  border-radius: 9px;
+
+  background: #fff1ef;
+}
+
+.paymentMethod strong {
+  font-size: 11px;
+}
+
+.paymentTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.paymentTitle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.paymentMethod p,
+.paymentMethod span {
+  color: #777;
+  font-size: 12px;
+}
+
+.paymentMethod strong {
+  color: #281715;
+  font-size: 11px;
+}
+
+
+.paymentMethod p {
+  margin: 4px 0;
+}
+
+.manageBilling {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 16px;
+
+  color: var(--red);
+
+  font-size: 11px;
+  font-weight: bold;
+}
+
+
+/* ================= SECURITY ================= */
+
+.cardTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardTitleRow h3 {
+  margin: 0;
+}
+
+.securityStatus {
+  gap: 12px;
+}
+
+.securityIcon {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f7eeee;
+  color: var(--red);
+}
+
+.securityIcon svg {
+  width: 19px;
+  height: 19px;
+
+  stroke-width: 2.4;
+}
+
+.securityStatus strong {
+  font-size: 12px;
+}
+
+.securityStatus p {
+  margin: 4px 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* ================= STATISTICS ================= */
+
+.statsGrid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+}
+
+.statCard {
+  min-height: 125px;
+
+  padding: 18px;
+}
+
+.statCard p {
+  margin: 0 0 9px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.statCard h2 {
+  margin: 0 0 7px;
+
+  color: var(--dark);
+
+  font-size: 25px;
+}
+
+.statCard span {
+  color: #31945b;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+/* ================= UPGRADE CARD ================= */
+
+.upgradeCard {
+  grid-column: 3;
+  grid-row: 1 / 3;
+
+  min-height: 470px;
+
+  padding: 24px;
+
+  border-radius: 16px;
+
+  background: #272121;
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.upgradeBadge {
+  display: inline-block;
+
+  margin-bottom: 22px;
+
+  padding: 5px 8px;
+
+  background: var(--red);
+
+  font-size: 8px;
+}
+
+.upgradeCard h2 {
+  margin: 0 0 14px;
+
+  font-size: 24px;
+}
+
+.upgradeCard > p {
+  margin: 0 0 22px;
+
+  color: #e9dcdc;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ================= PLANS ================= */
+
+.plansCard {
+  width: 100%;
+  margin: 18px 0;
+
+  box-sizing: border-box;
+}
+
+.plansGrid {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+}
+
+
+/* ================= PLAN CARD ================= */
+
+.planCard {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  box-sizing: border-box;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #ead9d6;
+}
+
+.planCard h3 {
+  margin: 0 0 5px;
+
+  color: #281715;
+
+  font-size: 13px;
+}
+
+.planPrice {
+  color: #281715;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.planPrice small {
+  color: #777;
+
+  font-size: 10px;
+  font-weight: 400;
+}
+
+
+
+/* ================= UPGRADE BUTTON ================= */
+
+.upgradeBtn {
+  width: 100%;
+
+  padding: 10px;
+  margin-top: 4px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: var(--red);
+  color: white;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.upgradeBtn:hover {
+  background: var(--dark);
+}
+
+
+/* ================= COMPARE BUTTON ================= */
+
+.compareBtn {
+  width: 100%;
+
+  padding: 9px;
+  margin-top: 8px;
+
+  border: 1px solid #ffffff59;
+  border-radius: 7px;
+
+  background: transparent;
+  color: white;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.compareBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ================= FOOTER ================= */
+
+.profileFooter {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid #ead6d3;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+
+  .profileContent {
+    grid-template-columns: 280px 1fr 250px;
+  }
+
+  .profileMain {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+
+@media (max-width: 1000px) {
+
+  .profileContent {
+    grid-template-columns: 1fr;
+  }
+
+  .profileMain {
+    grid-column: 1;
+
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .upgradeCard {
+    grid-column: 1;
+    grid-row: auto;
+
+    min-height: auto;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .profilePage {
+    padding: 20px;
+  }
+
+  .topBar {
+    height: auto;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 15px;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .topIcons {
+    justify-content: flex-end;
+    gap: 15px;
+  }
+
+  .profileHeader {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+  }
+
+  .profileActions {
+    width: 100%;
+  }
+
+  .profileActions button {
+    flex: 1;
+  }
+
+  .profileMain {
+    grid-template-columns: 1fr;
+  }
+
+  .profileMain > .profileCard,
+  .profileMain > .statsGrid {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .identityDetails,
+  .subscriptionTop {
+    grid-template-columns: 1fr;
+  }
+
+  .paymentMethod {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .profileFooter {
+    flex-direction: column;
+  }
+
+  .discardBtn,
+  .saveBtn {
+    width: 100%;
+  }
+}

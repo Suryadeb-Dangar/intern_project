@@ -1,0 +1,122 @@
+.transactions {
+    width: 100%;
+    padding: 15px 25px;
+    background: var(--bg-surface);
+    color: var(--color-on-surface);
+    min-height: 100vh;
+}
+
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.title h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.searchBox {
+    width: 420px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    background: var(--bg-surface-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 10px;
+}
+
+.searchBox input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+    color: var(--color-on-surface);
+}
+
+.searchBox input::placeholder {
+    color: var(--color-on-surface-variant);
+}
+
+.searchBox svg {
+    color: var(--color-primary);
+}
+
+.topIcons {
+    display: flex;
+    gap: 13px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.topIcons svg {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    background: var(--bg-surface-high);
+    border-radius: 50%;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.topIcons svg:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.transactionContent {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 25px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.leftSide {
+    width: 100%;
+}
+
+.rightSide {
+    width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .transactionContent {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .transactions {
+        padding: 15px 12px;
+    }
+
+    .topBar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .title h1 {
+        font-size: 28px;
+    }
+
+    .searchBox {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .topIcons {
+        justify-content: flex-start;
+    }
+}

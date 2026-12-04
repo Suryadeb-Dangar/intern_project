@@ -1,0 +1,121 @@
+.communicationCard {
+  background: var(--bg-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color: var(--color-on-surface);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.status {
+  background: var(--bg-surface-high);
+  color: var(--color-primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.logItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.logItem h4 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-on-surface);
+}
+
+.logItem p {
+  margin-top: 5px;
+  color: var(--color-on-surface-variant);
+  font-size: 13px;
+}
+
+.badge-active,
+.badge,
+.archive {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.open {
+  background: #fff4dc;
+  color: #d98a00;
+}
+
+.badge-active {
+  background: #e8f8ec;
+  color: #1f9d4c;
+}
+
+.archive {
+  background: var(--bg-surface-high);
+  color: var(--color-on-surface-variant);
+}
+
+.supportBtn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.communicationCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .communicationCard {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .cardHeader {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .logItem {
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .logItem h4 {
+    font-size: 14px;
+  }
+
+  .logItem p {
+    font-size: 12px;
+  }
+
+  .supportBtn {
+    padding: 11px;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+}

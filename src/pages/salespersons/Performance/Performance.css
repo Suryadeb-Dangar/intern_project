@@ -1,0 +1,619 @@
+/* =========================================================
+   PERFORMANCE PAGE
+========================================================= */
+
+.performance-page {
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     HEADER
+  ========================================================= */
+  
+  .performance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  
+  .performance-header h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 700;
+    color: #8b0d14;
+  }
+  
+  .performance-header p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: #777;
+  }
+  
+  .performance-actions {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .export-btn,
+  .filter-btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .export-btn {
+    background: #fff;
+    color: #8b0d14;
+    border: 1px solid #8b0d14;
+  }
+  
+  .filter-btn {
+    background: #8b0d14;
+    color: #fff;
+    border: none;
+  }
+  
+  
+  /* =========================================================
+     6 STATISTICS CARDS
+  ========================================================= */
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    margin-bottom: 18px;
+  }
+  
+  .stat-card {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    min-height: 105px;
+    box-sizing: border-box;
+  }
+  
+  .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: #8b0d14;
+    margin-bottom: 4px;
+  }
+  
+  .stat-icon svg {
+    color: #8b0d14;
+    stroke: #8b0d14;
+  }
+  
+  .stat-change {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    margin: 0;
+    font-size: 9px;
+    font-weight: 600;
+    color: #218c4a;
+    white-space: nowrap;
+  }
+  
+  .stat-card h5 {
+    margin: 7px 0 5px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #8b0d14;
+    letter-spacing: 0.3px;
+  }
+  
+  .stat-card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #281715;
+  }
+  
+  
+  /* =========================================================
+     SALES TREND + RECENT ACTIVITY
+  ========================================================= */
+  
+  .performance-middle {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(300px, 0.9fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-top: 0;
+  }
+  
+  
+  /* =========================================================
+     SALES TREND CARD
+  ========================================================= */
+  
+  .chart-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 400px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  }
+  
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  
+  .chart-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .chart-left h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #8b0d14;
+  }
+  
+  .chart-header p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #777;
+  }
+  
+  
+  /* Current / Previous */
+  
+  .chart-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .chart-toggle button {
+    height: 34px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .chart-toggle .active {
+    background: #8b0d14;
+    color: #fff;
+  }
+  
+  .chart-toggle button:not(.active) {
+    background: #f1f1f1;
+    color: #666;
+  }
+  
+  
+  /* Graph */
+  
+  .performance-chart {
+    width: 100%;
+    margin-top: 10px;
+  }
+  
+  
+  /* =========================================================
+     RECENT ACTIVITY
+  ========================================================= */
+  
+  .recent-activity-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 400px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .recent-activity-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #8b0d14;
+  }
+  
+  .activity-list {
+    margin-top: 15px;
+  }
+  
+  .activity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee4e2;
+  }
+  
+  .activity-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: #f7e9e7;
+    color: #8b0d14;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    font-size: 14px;
+  }
+  
+  .activity-details {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .activity-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .activity-title strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #281715;
+  
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .activity-title span {
+    font-size: 10px;
+    color: #777;
+    white-space: nowrap;
+  }
+  
+  .activity-details small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  
+  .completed,
+  .won {
+    color: #32834a;
+  }
+  
+  .pending {
+    color: #b48700;
+  }
+  
+  .view-activities-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+  
+    border: none;
+    background: transparent;
+    color: #8b0d14;
+  
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  
+  /* =========================================================
+     BOTTOM 4 CARDS
+  ========================================================= */
+  
+  .bottom-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+  }
+  
+  .bottom-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 105px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .bottom-card h5 {
+    margin: 0 0 14px;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: #8b0d14;
+  }
+  
+  .target-value {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .target-value strong {
+    font-size: 18px;
+    color: #281715;
+  }
+  
+  .target-value span {
+    font-size: 10px;
+    color: #777;
+  }
+  
+  
+  /* Progress Bar */
+  
+  .progress-bar {
+    width: 100%;
+    height: 5px;
+    background: #eadedd;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: #8b0d14;
+    border-radius: 10px;
+  }
+  
+  
+  /* =========================================================
+     PRODUCTIVITY SCORE
+  ========================================================= */
+  
+  .productivity-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+  }
+  
+  .score-circle {
+    width: 58px;
+    height: 58px;
+    border: 4px solid #8b0d14;
+    border-radius: 50%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin-bottom: 7px;
+  }
+  
+  .score-circle span {
+    font-size: 20px;
+    font-weight: 600;
+    color: #281715;
+  }
+  
+  .productivity-card h5 {
+    margin: 0;
+    font-size: 9px;
+  }
+  
+  
+  /* =========================================================
+     NEXT MILESTONE
+  ========================================================= */
+  
+  .milestone-card {
+    background: #8b0d14;
+    color: #fff;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .milestone-card h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+  }
+  
+  .milestone-card p {
+    margin: 0 0 12px;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+  
+  .milestone-card button {
+    width: 100%;
+    padding: 8px 10px;
+  
+    border: none;
+    border-radius: 6px;
+  
+    background: #fff;
+    color: #8b0d14;
+  
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .milestone-card button:hover {
+    background: #f7e9e7;
+  }
+  
+  
+  /* =========================================================
+     DARK MODE
+  ========================================================= */
+  
+  .dark .performance-page {
+    color: #fff;
+  }
+  
+  .dark .stat-card,
+  .dark .chart-card,
+  .dark .recent-activity-card,
+  .dark .bottom-card {
+    background: #2b2b2b;
+  }
+  
+  .dark .stat-card h2,
+  .dark .activity-title strong,
+  .dark .target-value strong,
+  .dark .score-circle span {
+    color: #fff;
+  }
+  
+  .dark .chart-header p,
+  .dark .activity-title span,
+  .dark .target-value span {
+    color: #aaa;
+  }
+  
+  .dark .activity-row {
+    border-color: #444;
+  }
+  
+  .dark .chart-toggle button:not(.active) {
+    background: #444;
+    color: #ddd;
+  }
+  
+  
+  /* =========================================================
+     RESPONSIVE
+  ========================================================= */
+  
+  /* Laptop */
+  
+  @media (max-width: 1199px) {
+  
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    .bottom-performance-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+  }
+  
+  
+  /* Tablet */
+  
+  @media (max-width: 768px) {
+  
+    .performance-page {
+      padding: 20px;
+    }
+  
+    .performance-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+  
+    .performance-actions {
+      width: 100%;
+    }
+  
+    .performance-actions button {
+      flex: 1;
+    }
+  
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  
+    .performance-middle {
+      grid-template-columns: 1fr;
+    }
+  
+    .chart-card,
+    .recent-activity-card {
+      min-height: auto;
+    }
+  
+    .chart-header {
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .chart-toggle {
+      align-self: flex-start;
+    }
+  
+    .bottom-performance-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+  }
+  
+  
+  /* Mobile */
+  
+  @media (max-width: 480px) {
+  
+    .performance-page {
+      padding: 15px;
+    }
+  
+    .performance-header h1 {
+      font-size: 26px;
+    }
+  
+    .performance-header p {
+      font-size: 13px;
+    }
+  
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  
+    .stat-card {
+      min-height: 95px;
+    }
+  
+    .stat-card h2 {
+      font-size: 21px;
+    }
+  
+    .bottom-performance-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .chart-left h3 {
+      font-size: 19px;
+    }
+  
+    .chart-toggle button {
+      padding: 6px 13px;
+      font-size: 11px;
+    }
+  
+  }

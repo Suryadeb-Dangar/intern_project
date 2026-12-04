@@ -1,0 +1,130 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  min-height: 72px;
+
+  padding: 16px 24px;
+
+  border-bottom: 1px solid var(--color-outline-variant);
+
+  background: var(--bg-surface);
+
+  color: var(--color-on-surface);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 360px;
+  height: 48px;
+
+  padding: 0 18px;
+
+  border-radius: 999px;
+
+  border: 1px solid var(--color-outline-variant);
+
+  background: var(--bg-surface-container);
+
+  color: var(--color-on-surface-variant);
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  color: var(--color-on-surface);
+}
+
+.searchBox input::placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userInfo img {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+
+    border: 2px solid var(--color-outline-variant);
+    box-sizing: border-box;
+}
+
+.userInfo h4 {
+  font-size: 15px;
+  color: var(--color-on-surface);
+  margin: 0;
+}
+
+.userInfo p {
+  font-size: 13px;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.bell {
+  cursor: pointer;
+  transition: color 0.3s;
+  color: var(--color-on-surface-variant);
+}
+
+.bell:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .searchBox {
+    max-width: 220px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 550px) {
+  .searchBox {
+    flex-grow: 1;
+    max-width: 100%;
+  }
+  
+  .userInfo div {
+    display: none;
+  }
+  
+  .navRight {
+    gap: 12px;
+  }
+}
+
+.sales .searchBox {
+  width: 300px;
+}
+
+.sales .userInfo h4 {
+  font-size: 14px;
+}
+
+.sales .userInfo p {
+  font-size: 12px;
+}

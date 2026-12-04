@@ -1,0 +1,720 @@
+/* ================= NOTIFICATIONS PAGE ================= */
+
+.notificationsPage {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px 35px;
+    box-sizing: border-box;
+  
+    background: #f7e9e7;
+    color: #281715;
+  
+    font-family: "Inter", sans-serif;
+  }
+  
+  
+  /* ================= HEADER ================= */
+  
+  .notificationsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  
+    margin-bottom: 28px;
+  }
+  
+  .notificationsHeader h1 {
+    margin: 0 0 6px;
+  
+    font-size: 27px;
+    font-weight: 600;
+    color: #281715;
+  }
+  
+  .notificationsHeader p {
+    margin: 0;
+  
+    font-size: 13px;
+    color: #777;
+  }
+  
+  
+  /* ================= HEADER BUTTONS ================= */
+  
+  .notificationActions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  
+  .notificationActions button {
+    height: 42px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  
+    padding: 0 18px;
+  
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  }
+  
+  
+  /* Mark read */
+  
+  .markReadBtn {
+    background: #fff;
+    border: 1px solid #8b0d14;
+    color: #8b0d14;
+  }
+  
+  
+  /* Filter */
+  
+  .filterBtn {
+    background: #fff;
+    border: 1px solid #e7dfdd;
+    color: #4f4543;
+  }
+  
+  .filterBtn span {
+    font-size: 15px;
+    margin-left: 3px;
+  }
+  
+  
+  /* ================= MAIN LAYOUT ================= */
+  
+  .notificationsLayout {
+    display: grid;
+  
+    grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+  
+    gap: 28px;
+  
+    align-items: start;
+  }
+  
+  
+  /* ================= LEFT SIDE ================= */
+  
+  .notificationList {
+    min-width: 0;
+  }
+  
+  .notificationSection {
+    margin-bottom: 30px;
+  }
+  
+  .notificationSection > h3 {
+    margin: 0 0 14px;
+  
+    font-size: 15px;
+    font-weight: 600;
+  
+    letter-spacing: 1.5px;
+    color: #625755;
+  }
+  
+  
+  /* ================= NOTIFICATION CARD ================= */
+  
+  .notificationCard {
+    position: relative;
+  
+    display: flex;
+    align-items: flex-start;
+  
+    gap: 18px;
+  
+    background: #fff;
+  
+    border-radius: 14px;
+  
+    padding: 20px 24px;
+  
+    margin-bottom: 16px;
+  
+    box-sizing: border-box;
+  
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  
+  
+  /* Left border */
+  
+  .notificationCard.new {
+    border-left: 4px solid #466de0;
+  }
+  
+  .notificationCard.reminder {
+    border-left: 4px solid #d28b4b;
+  }
+  
+  .notificationCard.important {
+    border-left: 4px solid #8b0d14;
+  }
+  
+  .notificationCard.message {
+    border-left: 4px solid #8b4fc7;
+  }
+  
+  
+  /* ================= ICON ================= */
+  
+  .notificationIcon {
+    width: 42px;
+    height: 42px;
+  
+    min-width: 42px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 50%;
+  }
+  
+  
+  /* Icon colors */
+  
+  .notificationIcon.blue {
+    background: #eef3ff;
+    color: #466de0;
+  }
+  
+  .notificationIcon.orange {
+    background: #fff1e6;
+    color: #c57935;
+  }
+  
+  .notificationIcon.red {
+    background: #fae9e9;
+    color: #8b0d14;
+  }
+  
+  .notificationIcon.purple {
+    background: #f1eaff;
+    color: #8b4fc7;
+  }
+  
+  
+  .notificationContent {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .notificationTop {
+    display: flex;
+  
+    align-items: flex-start;
+    justify-content: space-between;
+  
+    gap: 15px;
+  }
+  
+  .notificationTop h4 {
+    margin: 0;
+  
+    font-size: 15px;
+    font-weight: 600;
+  
+    color: #281715;
+  }
+  
+  .notificationTop > span {
+    flex-shrink: 0;
+  
+    font-size: 10px;
+    color: #777;
+  }
+  
+  
+  /* Description */
+  
+  .notificationContent p {
+    margin: 10px 0 10px;
+  
+    max-width: 90%;
+  
+    font-size: 13px;
+    line-height: 1.55;
+  
+    color: #514745;
+  }
+  
+  
+  /* ================= BADGES ================= */
+  
+  .notificationBadge {
+    display: inline-block;
+  
+    margin-top: 7px;
+  
+    padding: 4px 9px;
+  
+    border-radius: 10px;
+  
+    font-size: 8px;
+    font-weight: 700;
+  }
+  
+  
+  /* New */
+  
+  .newBadge {
+    background: #eaf0ff;
+    color: #4167c7;
+  }
+  
+  
+  /* Reminder */
+  
+  .reminderBadge {
+    background: #fff0dc;
+    color: #b36a2d;
+  }
+  
+  
+  /* Important */
+  
+  .importantBadge {
+    background: #f8dfdf;
+    color: #8b0d14;
+  }
+  
+  /* ================= STATUS TEXT ================= */
+  
+  .unreadText {
+    display: block;
+  
+    font-size: 12px;
+    color: #8b0d14;
+  }
+  
+  .actionText {
+    display: block;
+  
+    font-size: 12px;
+    color: #8b0d14;
+  }
+  
+  
+  /* ================= RIGHT SIDEBAR ================= */
+  
+  .notificationSidebar {
+    min-width: 0;
+  }
+  
+  
+  /* ================= INSIGHTS ================= */
+  
+  .insightsCard {
+    background: #fff;
+  
+    border-radius: 14px;
+  
+    overflow: hidden;
+  
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  }
+  
+  
+  /* Insights heading */
+  
+  .insightsCard > h2 {
+    margin: 0;
+  
+    padding: 20px 22px;
+  
+    background: #f0f2ff;
+  
+    border-bottom: 1px solid #e6e6ed;
+  
+    font-size: 17px;
+    font-weight: 600;
+  
+    color: #281715;
+  }
+  
+  
+  /* ================= STATS ================= */
+  
+  .insightStats {
+    display: grid;
+  
+    grid-template-columns: repeat(2, 1fr);
+  
+    gap: 12px;
+  
+    padding: 20px 22px 12px;
+  }
+  
+  .insightStats > div {
+    padding: 13px;
+  
+    border-radius: 10px;
+  
+    background: #f1f3ff;
+  
+    box-sizing: border-box;
+  }
+  
+  .insightStats > div:nth-child(2) {
+    background: #f8f2f0;
+  }
+  
+  .insightStats span {
+    display: block;
+  
+    margin-bottom: 5px;
+  
+    font-size: 9px;
+    font-weight: 700;
+  
+    color: #6d6664;
+  }
+  
+  .insightStats strong {
+    font-size: 19px;
+    color: #281715;
+  }
+  
+  .insightStats .importantNumber {
+    color: #8b0d14;
+  }
+  
+  
+  /* ================= RECENT ACTIVITY ================= */
+  
+  .recentNotification {
+    padding: 10px 22px 18px;
+  }
+  
+  .recentNotification h3 {
+    margin: 0 0 18px;
+  
+    font-size: 14px;
+    font-weight: 700;
+  
+    color: #281715;
+  }
+  
+  
+  .timelineItem {
+    position: relative;
+  
+    display: flex;
+    gap: 12px;
+  
+    padding-bottom: 18px;
+    margin-bottom: 10px;
+  }
+  
+  .timelineItem::before {
+    content: "";
+  
+    position: absolute;
+  
+    left: 4px;
+    top: 12px;
+    bottom: 0;
+  
+    width: 1px;
+  
+    background: #e5d9d7;
+  }
+  
+  .timelineItem:last-child::before {
+    display: none;
+  }
+  
+  
+  /* Timeline dot */
+  
+  .timelineDot {
+    position: relative;
+    z-index: 1;
+  
+    width: 9px;
+    height: 9px;
+  
+    min-width: 9px;
+  
+    margin-top: 4px;
+  
+    border-radius: 50%;
+  
+    background: #8b0d14;
+  }
+  
+  .timelineDot.light {
+    background: #e4bfc0;
+  }
+  
+  
+  /* Timeline text */
+  
+  .timelineItem strong {
+    display: block;
+  
+    font-size: 11px;
+    font-weight: 600;
+  
+    color: #281715;
+  }
+  
+  .timelineItem small {
+    display: block;
+  
+    margin-top: 4px;
+  
+    font-size: 9px;
+    color: #777;
+  }
+  
+  
+  /* ================= MANAGE PREFERENCES ================= */
+  
+  .managePreferences {
+    width: calc(100% - 44px);
+  
+    margin: 4px 22px 22px;
+  
+    height: 38px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 7px;
+  
+    background: #fff;
+  
+    border: 1px solid #ddd5d3;
+  
+    border-radius: 9px;
+  
+    color: #4d4543;
+  
+    font-size: 11px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  }
+  
+  
+  /* ================= CLEAR ALL ================= */
+  
+  .clearNotifications {
+    width: 100%;
+  
+    margin-top: 18px;
+  
+    height: 48px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  
+    background: #fff;
+  
+    border: 1px dashed #cfc4c1;
+  
+    border-radius: 10px;
+  
+    color: #5d5552;
+  
+    font-size: 12px;
+    font-weight: 600;
+  
+    cursor: pointer;
+  }
+  
+  .archiveText {
+    margin: 8px 0 0;
+  
+    text-align: center;
+  
+    font-size: 9px;
+    color: #888;
+  }
+  
+  
+  /* ================= RESPONSIVE ================= */
+  
+  
+  /* Laptop */
+  
+  @media (max-width: 1100px) {
+  
+    .notificationsPage {
+      padding: 24px;
+    }
+  
+    .notificationsLayout {
+      grid-template-columns: 1.8fr 1fr;
+      gap: 20px;
+    }
+  
+  }
+  
+  
+  /* Tablet */
+  
+  @media (max-width: 800px) {
+  
+    .notificationsHeader {
+      flex-direction: column;
+      gap: 18px;
+    }
+  
+    .notificationActions {
+      width: 100%;
+    }
+  
+    .notificationActions button {
+      flex: 1;
+    }
+  
+    .notificationsLayout {
+      grid-template-columns: 1fr;
+    }
+  
+    .notificationSidebar {
+      width: 100%;
+    }
+  
+  }
+  
+  
+  /* Mobile */
+  
+  @media (max-width: 500px) {
+  
+    .notificationsPage {
+      padding: 20px 15px;
+    }
+  
+    .notificationsHeader h1 {
+      font-size: 23px;
+    }
+  
+    .notificationsHeader p {
+      font-size: 11px;
+    }
+  
+    .notificationActions {
+      flex-direction: column;
+      width: 100%;
+    }
+  
+    .notificationActions button {
+      width: 100%;
+    }
+  
+    .notificationCard {
+      padding: 16px;
+      gap: 12px;
+    }
+  
+    .notificationIcon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+    }
+  
+    .notificationTop h4 {
+      font-size: 13px;
+    }
+  
+    .notificationContent p {
+      max-width: 100%;
+      font-size: 11px;
+    }
+  
+    .insightStats {
+      padding: 16px;
+    }
+  
+    .recentNotification {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  
+    .managePreferences {
+      width: calc(100% - 32px);
+      margin-left: 16px;
+      margin-right: 16px;
+    }
+  }
+  /* ===== DARK THEME ===== */
+
+.dark .notificationsPage {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+.dark .notificationsHeader h1,
+.dark .notificationTop h4,
+.dark .recentNotification h3,
+.dark .timelineItem strong {
+  color: #fff;
+}
+
+.dark .notificationsHeader p,
+.dark .notificationTop > span,
+.dark .notificationContent p,
+.dark .notificationSection > h3,
+.dark .timelineItem small {
+  color: #aaa;
+}
+
+.dark .notificationCard,
+.dark .insightsCard,
+.dark .clearNotifications {
+  background: #2b2b2b;
+  box-shadow: none;
+}
+
+.dark .insightsCard > h2 {
+  background: #332d3d;
+  color: #fff;
+  border-color: #444;
+}
+
+.dark .insightStats > div {
+  background: #333;
+}
+
+.dark .insightStats strong {
+  color: #fff;
+}
+
+.dark .filterBtn {
+  background: #2b2b2b;
+  color: #ddd;
+  border-color: #444;
+}
+
+.dark .managePreferences {
+  background: #2b2b2b;
+  color: #ddd;
+  border-color: #444;
+}
+
+.dark .clearNotifications {
+  color: #ddd;
+  border-color: #555;
+}
+
+.dark .timelineItem::before {
+  background: #444;
+}

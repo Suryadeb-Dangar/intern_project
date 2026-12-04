@@ -1,0 +1,130 @@
+.callCard{
+    background: var(--bg-surface-container);
+    border: 1px solid var(--color-outline-variant);
+    margin-top:20px;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    color: var(--color-on-surface);
+}
+
+.callHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.callHeader h3{
+    color: var(--color-primary);
+}
+
+.today{
+    background: var(--bg-surface-high);
+    color: var(--color-primary);
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.callRow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--color-outline-variant);
+}
+
+.callRow:last-child{
+    border-bottom:none;
+}
+
+.callRow h4{
+    margin:0;
+    font-size:15px;
+    color: var(--color-on-surface);
+}
+
+.callRow p{
+    margin-top:4px;
+    color: var(--color-on-surface-variant);
+    font-size:13px;
+}
+
+.callStatus{
+    text-align:right;
+}
+
+.callStatus span{
+    display:block;
+    font-weight:600;
+}
+
+.callStatus small{
+    color:#1f9d4c;
+}
+
+.totalCall{
+    margin-top:20px;
+    text-align:center;
+    padding-top:15px;
+    border-top:1px solid var(--color-outline-variant);
+}
+
+.totalCall p{
+    color: var(--color-on-surface-variant);
+}
+
+.totalCall h2{
+    color: var(--color-primary);
+    margin-top:6px;
+}
+.callCard:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,.1);
+}
+
+@media (max-width: 768px) {
+    .callCard {
+        padding: 18px 14px;
+        border-radius: 16px;
+        margin-top: 15px;
+    }
+
+    .callHeader {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .callRow {
+        padding: 12px 0;
+        gap: 10px;
+    }
+
+    .callRow h4 {
+        font-size: 14px;
+    }
+
+    .callRow p {
+        font-size: 12px;
+    }
+
+    .callStatus span {
+        font-size: 13px;
+    }
+
+    .callStatus small {
+        font-size: 11px;
+    }
+
+    .totalCall {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .totalCall h2 {
+        font-size: 24px;
+    }
+}

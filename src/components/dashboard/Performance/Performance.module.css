@@ -1,0 +1,75 @@
+.performance {
+    margin-top: 1rem;
+    width: 100%;
+    background: var(--bg-surface-container);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 20px;
+    padding: 1rem 1.2rem;
+    box-sizing: border-box;
+    color: var(--color-on-surface);
+}
+
+.performanceHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    gap: 10px;
+}
+
+.performanceHeader h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 3px;
+    color: var(--color-on-surface);
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--color-on-surface-variant);
+    margin: 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.buttons button {
+    border: none;
+    background: var(--bg-surface-high);
+    color: var(--color-on-surface-variant);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.buttons button:hover {
+    background: #d32f2f;
+    color: white;
+}
+
+.activeRange {
+    background: #d32f2f !important;
+    color: white !important;
+}
+
+/* Custom tooltip */
+.customTooltip {
+    background: var(--bg-surface-high);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.tooltipLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 5px;
+}

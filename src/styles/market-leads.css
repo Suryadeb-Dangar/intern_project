@@ -1,0 +1,648 @@
+/* 1. DEFAULT LIGHT THEME VARIABLES (Scope strictly for Light Mode) */
+:root,
+body:not(.dark):not(.dark-mode):not([data-theme="dark"]) {
+  --ml-bg-main: #f9ebea;
+  --ml-card-bg: #fff5f5;
+  --ml-card-border: #f4d3d3;
+  --ml-primary-red: #a81c24;
+  --ml-primary-red-hover: #86141b;
+  --ml-text-dark: #222222;
+  --ml-text-muted: #666666;
+  --ml-text-subtle: #999999;
+  --ml-font-family:
+    "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --ml-card-shadow: 0 4px 15px rgba(168, 28, 36, 0.03);
+  --ml-badge-red-bg: #fce8e8;
+  --ml-badge-gray-bg: #e5e5e5;
+  --ml-badge-gray-text: #555555;
+  --ml-score-box-bg: #fceeee;
+}
+
+/* 2. DYNAMIC DARK THEME OVERRIDES (Matched to Sidebar Palette) */
+.dark,
+.dark-mode,
+[data-theme="dark"],
+body.dark {
+  --ml-bg-main: #1d1d20e3; /* Matches sidebar background color exactly */
+  --ml-card-bg: #19191f; /* Slightly lighter card container fill */
+  --ml-card-border: #2f2f36; /* Subtle dark outline */
+  --ml-primary-red: #e63946; /* High-visibility vibrant crimson */
+  --ml-primary-red-hover: #ff4d5e;
+  --ml-text-dark: #f0f0f3; /* Crisp white for text in dark mode */
+  --ml-text-muted: #a0a0ab; /* Muted silver text */
+  --ml-text-subtle: #71717a; /* Soft captions */
+  --ml-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --ml-badge-red-bg: rgba(230, 57, 70, 0.18);
+  --ml-badge-gray-bg: rgba(16, 14, 14, 0.08);
+  --ml-badge-gray-text: #a0a0ab;
+  --ml-score-box-bg: rgba(230, 57, 70, 0.1);
+}
+
+/* Global Reset for Layout Overflow Constraints */
+*,
+*::before,
+*::after {
+  box-sizing: border-box !important;
+}
+
+/* Page Outer Container */
+.market-leads-container {
+  background-color: var(--ml-bg-main);
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  padding: 32px 36px;
+  font-family: var(--ml-font-family);
+  color: var(--ml-text-dark);
+  overflow-x: hidden;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Header Section */
+.ml-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ml-header-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ml-primary-red);
+  margin: 0;
+  font-family: var(--ml-font-family);
+  transition: color 0.2s ease;
+}
+
+.ml-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ml-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ml-search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ml-text-subtle);
+  pointer-events: none;
+}
+
+.ml-search-input {
+  padding: 10px 14px 10px 40px;
+  background-color: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 12px;
+  font-family: var(--ml-font-family);
+  font-size: 13px;
+  width: 260px;
+  color: var(--ml-text-dark);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.ml-search-input:focus {
+  border-color: var(--ml-primary-red);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+/* Header Action Buttons */
+.ml-btn-outline {
+  background: var(--ml-card-bg);
+  border: 1px solid var(--ml-primary-red);
+  color: var(--ml-primary-red);
+  font-family: var(--ml-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.ml-btn-outline:hover {
+  background-color: var(--ml-primary-red);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+}
+
+.ml-icon-btn {
+  background: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  color: var(--ml-primary-red);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.ml-icon-btn:hover {
+  border-color: var(--ml-primary-red);
+  background-color: var(--ml-badge-red-bg);
+  transform: translateY(-2px);
+}
+
+/* Stats Row Grid */
+.ml-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+/* Stat Cards */
+.ml-stat-card {
+  background-color: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  box-shadow: var(--ml-card-shadow);
+  font-family: var(--ml-font-family);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.ml-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  border-color: var(--ml-primary-red);
+}
+
+.ml-stat-card-highlight {
+  border: 2px solid var(--ml-primary-red);
+}
+
+.ml-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ml-text-muted);
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  font-family: var(--ml-font-family);
+}
+
+.ml-stat-value {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ml-primary-red);
+  margin: 0;
+  line-height: 1.1;
+  font-family: var(--ml-font-family);
+}
+
+.ml-stat-value-dark {
+  color: var(--ml-text-dark);
+}
+
+.ml-stat-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ml-text-muted);
+  margin-top: 12px;
+  font-family: var(--ml-font-family);
+}
+
+/* Filter Tabs Section */
+.ml-filter-section {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.ml-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ml-tab-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: var(--ml-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--ml-card-border);
+  cursor: pointer;
+  background-color: var(--ml-card-bg);
+  color: var(--ml-text-muted);
+  transition: all 0.2s ease;
+}
+
+.ml-tab-btn:hover {
+  border-color: var(--ml-primary-red);
+  color: var(--ml-primary-red);
+  background-color: var(--ml-badge-red-bg);
+  transform: translateY(-2px);
+}
+
+.ml-tab-btn-active {
+  background-color: var(--ml-primary-red);
+  color: #ffffff !important;
+  border-color: var(--ml-primary-red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ml-tab-btn-active:hover {
+  background-color: var(--ml-primary-red-hover);
+  color: #ffffff !important;
+}
+
+/* Leads Cards Grid Layout */
+.ml-leads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+/* Lead Cards */
+.ml-lead-card {
+  background-color: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--ml-card-shadow);
+  font-family: var(--ml-font-family);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-lead-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  border-color: var(--ml-primary-red);
+}
+
+.ml-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ml-user-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ml-avatar-box {
+  width: 44px;
+  height: 44px;
+  background-color: var(--ml-badge-red-bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ml-primary-red);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ml-lead-card:hover .ml-avatar-box {
+  transform: scale(1.08);
+}
+
+.ml-user-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ml-text-dark);
+  margin: 0;
+  font-family: var(--ml-font-family);
+}
+
+.ml-user-email {
+  font-size: 12px;
+  color: var(--ml-text-subtle);
+  margin: 2px 0 0 0;
+  font-family: var(--ml-font-family);
+}
+
+.ml-status-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+  font-family: var(--ml-font-family);
+}
+
+.ml-status-badge-red {
+  background-color: var(--ml-badge-red-bg);
+  color: var(--ml-primary-red);
+}
+
+.ml-status-badge-gray {
+  background-color: var(--ml-badge-gray-bg);
+  color: var(--ml-badge-gray-text);
+}
+
+.ml-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ml-text-muted);
+  margin-bottom: 16px;
+  font-family: var(--ml-font-family);
+}
+
+.ml-card-footer {
+  border-top: 1px solid var(--ml-card-border);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Card Action Button */
+.ml-btn-tile-action {
+  background: transparent;
+  border: 1px solid var(--ml-primary-red);
+  color: var(--ml-primary-red);
+  font-family: var(--ml-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.ml-btn-tile-action:hover {
+  background-color: var(--ml-primary-red);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* VIP Card */
+.ml-vip-card {
+  grid-column: 1 / -1;
+  width: 100%;
+  background-color: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--ml-card-shadow);
+  font-family: var(--ml-font-family);
+  flex-wrap: wrap;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-vip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  border-color: var(--ml-primary-red);
+}
+
+.ml-vip-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.ml-score-box {
+  width: 200px;
+  background-color: var(--ml-score-box-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--ml-font-family);
+}
+
+.ml-score-number {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--ml-primary-red);
+  margin: 4px 0;
+  font-family: var(--ml-font-family);
+}
+
+.ml-btn-connect {
+  width: 100%;
+  background-color: var(--ml-primary-red);
+  color: #ffffff;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: var(--ml-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ml-btn-connect:hover {
+  background-color: var(--ml-primary-red-hover);
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Bottom Geographic Tile */
+.ml-geo-card {
+  width: 100%;
+  grid-column: 1 / -1;
+  background-color: var(--ml-card-bg);
+  border: 1px solid var(--ml-card-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--ml-card-shadow);
+  font-family: var(--ml-font-family);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-geo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  border-color: var(--ml-primary-red);
+}
+
+/* ==========================================
+   More Info / Show Less Toggle Button Styling
+   ========================================== */
+
+.ml-more-info-btn {
+  background: transparent;
+  border: 1px solid #8b0000;
+  color: #8b0000;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ml-more-info-btn:hover {
+  background-color: #8b0000;
+  color: #ffffff;
+}
+
+.ml-more-info-btn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   MARKET LEADS MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .market-leads-container {
+    padding: 20px 15px;
+  }
+
+  .ml-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .ml-btn-outline {
+    width: 50%;
+  }
+  .ml-header-title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .ml-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .ml-search-box {
+    width: 100%;
+  }
+
+  .ml-search-input {
+    width: 100%;
+  }
+
+  .ml-header-actions .ml-search-box {
+    grid-column: 1/-1;
+  }
+
+  .ml-header-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ml-header-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ml-vip-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .ml-vip-user .ml-vip-avatar {
+    position: relative;
+    right: -32%;
+  }
+
+  .ml-vip-card > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ml-score-box {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ml-geo-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ml-leads-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ml-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ml-tabs-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ml-tab-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 770px) and (max-width: 940px) {
+  .ml-header-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ml-search-input {
+    width: 365px;
+  }
+
+  .ml-header-actions .ml-btn-outline:first-of-type {
+    margin-left: auto;
+  }
+}
