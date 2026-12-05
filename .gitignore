@@ -25,6 +25,7 @@ build/
 .firebase/
 firebase-debug.log
 
+
 # IDE & Editor
 .vscode/*
 !.vscode/extensions.json
